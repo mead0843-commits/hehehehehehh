@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d17">
+  <title>Gridiron Grid — NFL Immaculate Grid</title>
+  <meta name="description" content="Play a daily NFL Immaculate Grid. Match football players to teams, stats, and awards in nine guesses.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Gridiron Grid home"><span class="brand-mark">G</span><span>GRIDIRON <b>GRID</b></span></a>
+    <span class="daily-label"><span class="live-dot"></span> DAILY NFL CHALLENGE</span>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A football knowledge game</p>
+      <h1 id="page-title">Gridiron <span>Grid</span></h1>
+      <p class="intro-copy">Pick a player who connects the team and football milestone in each square. You get nine scored guesses — make every one count.</p>
+      <div class="date-row"><span id="today-date"></span><span class="divider">·</span><span>New grid daily at 6:00 AM ET</span></div>
+    </section>
+
+    <section class="game-layout" aria-label="NFL grid game">
+      <div class="board-panel">
+        <div class="board-heading"><div><p class="eyebrow">Today's challenge</p><h2 id="grid-name">Loading grid…</h2></div><div class="guess-counter"><strong id="guess-count">0</strong><span> / 9<br>GUESSES</span></div></div>
+        <div class="grid-scroll">
+          <div class="game-grid" id="game-grid" role="grid" aria-label="Nine player selection cells"></div>
+        </div>
+        <div class="grid-legend"><span><i class="legend-dot empty-dot"></i> Open</span><span><i class="legend-dot correct-dot"></i> Correct</span><span><i class="legend-dot miss-dot"></i> Missed guess</span></div>
+      </div>
+
+      <aside class="play-panel">
+        <div class="selected-cell" id="selected-cell"><span class="selected-icon">✦</span><div><p class="eyebrow">Your selected square</p><strong id="selected-label">Choose a square</strong></div></div>
+        <form id="guess-form" autocomplete="off">
+          <label for="player-input">NFL player</label>
+          <div class="input-row"><input id="player-input" name="player" type="text" placeholder="Type a player's name…" maxlength="60" required aria-describedby="input-help"><button id="submit-guess" type="submit" aria-label="Submit guess">→</button></div>
+          <p id="input-help" class="input-help">Enter a player, then press Enter or the arrow.</p>
+        </form>
+        <div id="feedback" class="feedback" role="status" aria-live="polite">Select any open square to get started.</div>
+        <div class="score-card" id="score-card" hidden>
+          <div><p class="eyebrow">Challenge complete</p><h3 id="final-score">0 / 9</h3></div>
+          <div class="rarity"><span>RARITY</span><strong id="final-rarity">0</strong></div>
+          <p id="score-message" class="score-message"></p>
+        </div>
+        <div class="stats-row"><div><strong id="correct-count">0</strong><span>Correct</span></div><div><strong id="rarity-count">0</strong><span>Rarity</span></div><div><strong id="remaining-count">9</strong><span>Guesses left</span></div></div>
+        <button class="reset-button" id="reset-game" type="button">↻ Start over</button>
+      </aside>
+    </section>
+
+    <section class="how-to" aria-labelledby="how-title">
+      <div class="how-heading"><p class="eyebrow">Know the rules</p><h2 id="how-title">How to play</h2></div>
+      <div class="rules-grid">
+        <article><span class="rule-number">01</span><h3>Find the connection</h3><p>Each square combines its row and column. Name a player who qualifies for both.</p></article>
+        <article><span class="rule-number">02</span><h3>Use nine guesses</h3><p>Every attempt counts, right or wrong. A player can only be used once in a grid.</p></article>
+        <article><span class="rule-number">03</span><h3>Chase rarity</h3><p>Finish with your score out of nine and a rarity total. Less-obvious answers earn more.</p></article>
+      </div>
+      <details class="rules-details"><summary>Eligibility notes</summary><p>Team matches require a player appearance for that franchise. Season stats must be recorded with the team shown. Career milestones may be paired with any team the player appeared for. Hall of Fame means the Pro Football Hall of Fame (as a player); All-Pro means AP First Team. Players from the NFL, AFL, and AAFC are eligible where applicable.</p></details>
+    </section>
+    <footer><span>GRIDIRON GRID</span><span>Unofficial fan-made football trivia</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
